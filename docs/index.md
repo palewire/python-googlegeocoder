@@ -22,45 +22,47 @@ pip install python-googlegeocoder
 
 Geocoding an address
 
-```python
-from googlegeocoder import GoogleGeocoder
-geocoder = GoogleGeocoder("<YOUR GOOGLE MAPS API KEY>")
-search = geocoder.get("Watts Towers")
-search
+```pycon
+>>> from googlegeocoder import GoogleGeocoder
+>>> geocoder = GoogleGeocoder("<YOUR GOOGLE MAPS API KEY>")
+>>> search = geocoder.get("Watts Towers")
+>>> search
 [<GeocoderResult: Watts Towers Arts Center, 1727 E 107th St, Los Angeles, CA 90002-3621, USA>]
-search[0].geometry.location
+>>> search[0].geometry.location
 <Coordinates: (33.9395164, -118.2414404)>
-print (search[0].geometry.location.lat, search[0].geometry.location.lng)
-(33.9395164, -118.2414404)
+>>> print(search[0].geometry.location.lat, search[0].geometry.location.lng)
+33.9395164 -118.2414404
 ```
 
 Reverse geocoding coordinates
 
-```python
-reverse = geocoder.get((33.9395164, -118.2414404))
-reverse
+```pycon
+>>> reverse = geocoder.get((33.9395164, -118.2414404))
+>>> reverse
 [<GeocoderResult: 1736 E 106th St, Los Angeles, CA 90002, USA>, <GeocoderResult: Watts, Los Angeles, CA, USA>, <GeocoderResult: Los Angeles, CA 90002, USA>, <GeocoderResult: South LA, Los Angeles, CA, USA>, <GeocoderResult: Los Angeles, CA, USA>, <GeocoderResult: Los Angeles, CA, USA>, <GeocoderResult: Los Angeles, California, USA>, <GeocoderResult: California, USA>, <GeocoderResult: United States>]
 ```
 
 Viewport biasing
 
-```python
-before = geocoder.get("Winnetka")
-before[0]
+```pycon
+>>> before = geocoder.get("Winnetka")
+>>> before[0]
 <GeocoderResult: Winnetka, IL, USA>
-after = geocoder.get("Winnetka", bounding_box=((34.172684,-118.604794), (34.236144,-118.500938)))
-after[0]
+>>> after = geocoder.get(
+...     "Winnetka", bounding_box=((34.172684, -118.604794), (34.236144, -118.500938))
+... )
+>>> after[0]
 <GeocoderResult: Winnetka, Los Angeles, CA, USA>
 ```
 
 Region biasing
 
-```python
-before = geocoder.get("Toledo")
-before[0]
+```pycon
+>>> before = geocoder.get("Toledo")
+>>> before[0]
 <GeocoderResult: Toledo, OH, USA>
-after = geocoder.get("Toledo", region="ES")
-after[0]
+>>> after = geocoder.get("Toledo", region="ES")
+>>> after[0]
 <GeocoderResult: Toledo, Spain>
 ```
 
@@ -68,10 +70,11 @@ Loop through a list of addresses and print out latitude, longitude and location 
 
 ```python
 from googlegeocoder import GoogleGeocoder
+
 geocoder = GoogleGeocoder()
 list_of_addresses = [
-    '1727 E 107th St, Los Angeles, CA',
-    '317 Broadway, Los Angeles, CA'
+    "1727 E 107th St, Los Angeles, CA",
+    "317 Broadway, Los Angeles, CA",
 ]
 for address in list_of_addresses:
     try:
@@ -79,13 +82,13 @@ for address in list_of_addresses:
     except ValueError:
         continue
     first_result = search[0]
-    output =  [
+    output = [
         first_result.formatted_address,
         first_result.geometry.location.lat,
         first_result.geometry.location.lng,
-        first_result.geometry.location_type
+        first_result.geometry.location_type,
     ]
-    print map(str, output)
+    print(list(map(str, output)))
 ```
 
 ## Other resources
